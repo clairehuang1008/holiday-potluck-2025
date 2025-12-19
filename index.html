@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nano Banana Christmas Bash</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Mountains+of+Christmas:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --xmas-red: #c41e3a; /* Deep Cardinal Red */
+        --xmas-green: #165b33; /* Forest Green */
+        --gold: #d4af37; /* Metallic Gold */
+        --cream: #fffdf5; /* Vintage Paper White */
+        --text-dark: #2c2c2c;
+      }
+
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        font-family: "Merriweather", serif;
+        background-color: #f0f0f0;
+      }
+
+      /* The Container */
+      .mobile-container {
+        max-width: 450px;
+        height: 100vh;
+        margin: 0 auto;
+        background-image: url("background.png");
+        background-size: 100% 100%;
+        background-position: center;
+        background-repeat: no-repeat;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 60px 40px;
+        box-sizing: border-box;
+      }
+
+      /* The Inner Content Card */
+      .content-panel {
+        text-align: center;
+        width: 100%;
+        z-index: 2;
+        color: var(--text-dark);
+      }
+
+      h1 {
+        font-family: "Mountains of Christmas", cursive;
+        color: var(--xmas-red);
+        font-size: 3rem;
+        margin: 0;
+        line-height: 0.9;
+        text-shadow: 1px 1px 0px #fff;
+      }
+
+      .subtitle {
+        font-size: 1.2rem;
+        color: var(--xmas-green);
+        font-weight: bold;
+        letter-spacing: 1px;
+        margin-bottom: 15px;
+        display: block;
+      }
+
+      .details-box {
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid var(--gold);
+        border-radius: 15px;
+        padding: 15px;
+        margin: 15px 0;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      }
+
+      .details-box p {
+        margin: 8px 0;
+        font-size: 0.95rem;
+        line-height: 1.4;
+      }
+
+      .host-note {
+        background-color: rgba(22, 91, 51, 0.1); /* Light green tint */
+        padding: 8px;
+        border-radius: 8px;
+        margin-top: 10px;
+        font-size: 0.85rem !important;
+        font-style: italic;
+        color: var(--xmas-green);
+      }
+
+      .icon {
+        font-size: 1.2rem;
+        margin-right: 5px;
+      }
+
+      .highlight-text {
+        color: var(--xmas-red);
+        font-weight: bold;
+      }
+
+      /* Festive Button Styling */
+      .rsvp-btn {
+        background-color: var(--xmas-green);
+        color: #fff;
+        border: 2px solid var(--gold);
+        border-radius: 50px;
+        padding: 12px 30px;
+        font-family: "Mountains of Christmas", cursive;
+        font-size: 1.8rem;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 10px;
+        box-shadow: 0 4px 0px #0b3d20;
+        transition: all 0.2s ease;
+      }
+
+      .rsvp-btn:active {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0px #0b3d20;
+      }
+
+      /* Modal (Popup Form) Styling */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 100;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(2px);
+      }
+
+      .modal-content {
+        background-color: var(--cream);
+        padding: 25px;
+        border: 2px solid var(--xmas-red);
+        border-radius: 20px;
+        width: 85%;
+        max-width: 350px;
+        text-align: center;
+        position: relative;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        max-height: 90vh;
+        overflow-y: auto; /* Scroll if screen is small */
+      }
+
+      .close {
+        color: var(--xmas-green);
+        position: absolute;
+        right: 15px;
+        top: 10px;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      form {
+        margin-top: 15px;
+        text-align: left;
+      }
+
+      label {
+        font-size: 0.95rem;
+        font-weight: bold;
+        color: var(--xmas-green);
+        display: block;
+        margin-bottom: 5px;
+        margin-top: 12px;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-family: "Merriweather", serif;
+        box-sizing: border-box;
+        background-color: #fff;
+        font-size: 1rem;
+      }
+
+      textarea {
+        resize: vertical;
+      }
+
+      input:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--xmas-red);
+        box-shadow: 0 0 5px rgba(196, 30, 58, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mobile-container">
+      <div class="content-panel">
+        <h1>CHRISTMAS EVE BASH</h1>
+        <span class="subtitle">At Claire&Vic's</span>
+
+        <div class="details-box">
+          <p>
+            <span class="icon">📍</span> <strong>Santa Clara Square</strong
+            ><br />3315 Montgomery Dr, #551
+          </p>
+          <p><span class="icon">🕰️</span> <strong>Dec 24 | 7:00 PM</strong></p>
+
+          <hr
+            style="
+              border: 0;
+              border-top: 1px dashed var(--gold);
+              margin: 10px 0;
+            "
+          />
+
+          <p>
+            <span class="icon">👔</span> Dress:
+            <span class="highlight-text">Ugly Sweater</span>
+          </p>
+          <p>
+            <span class="icon">🐘</span> Fun:
+            <span class="highlight-text">White Elephant ($20 limit)</span>
+          </p>
+
+          <div class="host-note">
+            🍷 <strong>Claire & Vic</strong> will be serving warm Mulled Wine!
+          </div>
+        </div>
+
+        <button class="rsvp-btn" onclick="openModal()">Join the Party</button>
+      </div>
+    </div>
+
+    <div id="rsvpModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2
+          style="
+            font-family: 'Mountains of Christmas', cursive;
+            color: var(--xmas-red);
+            margin: 0;
+            font-size: 2.2rem;
+          "
+        >
+          RSVP
+        </h2>
+
+        <form id="rsvpForm">
+          <label for="name">Guest Name</label>
+          <input
+            type="text"
+            id="name"
+            placeholder="Enter your name"
+            required
+            name="name"
+          />
+
+          <label for="dish">Potluck Dish</label>
+          <input
+            type="text"
+            id="dish"
+            placeholder="Dish name"
+            required
+            name="dish"
+          />
+
+          <label for="bevRequest">Bev Request</label>
+          <input
+            type="text"
+            id="bevRequest"
+            name="bevRequest"
+            placeholder="Beverage you'd like"
+            required
+          />
+          <span
+            style="
+              font-size: 0.75rem;
+              color: #666;
+              display: block;
+              margin-top: 2px;
+            "
+            >You can request specific drinks from Vic & Claire here.</span
+          >
+
+          <label for="note">Note to Vic & Claire</label>
+          <textarea
+            id="note"
+            rows="3"
+            placeholder="Excited to see you!"
+            name="notes"
+          ></textarea>
+
+          <button
+            type="submit"
+            class="rsvp-btn"
+            style="font-size: 1.4rem; padding: 10px; margin-top: 15px"
+            id="submit-btn"
+          >
+            Send RSVP
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      var modal = document.getElementById("rsvpModal");
+
+      function openModal() {
+        modal.style.display = "flex";
+      }
+
+      function closeModal() {
+        modal.style.display = "none";
+      }
+
+      window.onclick = function (event) {
+        if (event.target == modal) {
+          modal.style.display = "none";
+        }
+      };
+
+      const form = document.getElementById("rsvpForm");
+      const submitBtn = document.getElementById("submit-btn");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const formData = new FormData(form);
+        const SCRIPT_URL =
+          "https://script.google.com/macros/s/AKfycby07ZoVDUxDbU8a8340xOJPTUMJHTPPJsmk65zDDNfW6dGvtrltyxgBjfc7zchtXrvEBQ/exec";
+
+        submitBtn.innerHTML = "Sending...";
+        submitBtn.disabled = true;
+
+        fetch(SCRIPT_URL, {
+          method: "POST",
+          body: formData,
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.result === "success") {
+              alert("Success! Your information has been submitted.");
+              form.reset();
+              closeModal();
+              submitBtn.innerHTML = "Send RSVP";
+            } else {
+              // ... handle error ...
+            }
+          });
+      });
+    </script>
+  </body>
+</html>
