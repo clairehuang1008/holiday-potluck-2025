@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nano Banana Christmas Bash</title>
+    <title>Christmas Bash</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -109,24 +109,41 @@
       }
 
       /* Festive Button Styling */
-      .rsvp-btn {
+      .btn {
+        font-family: "Mountains of Christmas", cursive;
+        font-size: 1.6rem;
+        cursor: pointer;
+        width: 100%;
+        border-radius: 50px;
+        padding: 12px;
+        margin-top: 10px;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: inline-block;
+        box-sizing: border-box;
+      }
+
+      .primary-btn {
         background-color: var(--xmas-green);
         color: #fff;
         border: 2px solid var(--gold);
-        border-radius: 50px;
-        padding: 12px 30px;
-        font-family: "Mountains of Christmas", cursive;
-        font-size: 1.8rem;
-        cursor: pointer;
-        width: 100%;
-        margin-top: 10px;
         box-shadow: 0 4px 0px #0b3d20;
-        transition: all 0.2s ease;
       }
-
-      .rsvp-btn:active {
+      .primary-btn:active {
         transform: translateY(2px);
         box-shadow: 0 2px 0px #0b3d20;
+      }
+
+      .secondary-btn {
+        background-color: var(--cream);
+        color: var(--xmas-green);
+        border: 2px solid var(--xmas-green);
+        font-size: 1.4rem; /* Slightly smaller */
+        margin-top: 15px;
+      }
+      .secondary-btn:active {
+        background-color: #eee;
+        transform: translateY(1px);
       }
 
       /* Modal (Popup Form) Styling */
@@ -204,6 +221,33 @@
         border-color: var(--xmas-red);
         box-shadow: 0 0 5px rgba(196, 30, 58, 0.2);
       }
+
+      .potluck-list {
+        list-style: none;
+        padding: 0;
+        margin-top: 10px;
+        text-align: left;
+      }
+      .potluck-list li {
+        background: #fff;
+        border-bottom: 1px dashed var(--gold);
+        padding: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .guest-name {
+        font-weight: bold;
+        color: var(--xmas-red);
+        font-size: 0.9rem;
+        width: 200px;
+      }
+      .dish-name {
+        color: #555;
+        font-size: 0.9rem;
+        font-style: italic;
+        text-align: end;
+      }
     </style>
   </head>
   <body>
@@ -241,13 +285,18 @@
           </div>
         </div>
 
-        <button class="rsvp-btn" onclick="openModal()">Join the Party</button>
+        <button class="btn primary-btn" onclick="openRSVP()">
+          Join the Party
+        </button>
+        <button class="btn secondary-btn" onclick="openMenu()">
+          View Potluck Menu
+        </button>
       </div>
     </div>
 
     <div id="rsvpModal" class="modal">
       <div class="modal-content">
-        <span class="close" onclick="closeModal()">&times;</span>
+        <span class="close" onclick="closeModal('rsvpModal')">&times;</span>
         <h2
           style="
             font-family: 'Mountains of Christmas', cursive;
@@ -306,7 +355,7 @@
 
           <button
             type="submit"
-            class="rsvp-btn"
+            class="btn primary-btn"
             style="font-size: 1.4rem; padding: 10px; margin-top: 15px"
             id="submit-btn"
           >
@@ -316,15 +365,73 @@
       </div>
     </div>
 
-    <script>
-      var modal = document.getElementById("rsvpModal");
+    <div id="menuModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal('menuModal')">&times;</span>
+        <h2
+          style="
+            font-family: 'Mountains of Christmas', cursive;
+            color: var(--xmas-green);
+            margin: 0;
+            font-size: 2.2rem;
+          "
+        >
+          The Menu
+        </h2>
+        <p style="margin: 5px 0 15px 0; font-size: 0.9rem">
+          Here is what everyone is bringing so far!
+        </p>
 
-      function openModal() {
-        modal.style.display = "flex";
+        <ul class="potluck-list"></ul>
+      </div>
+    </div>
+
+    <script>
+      function openRSVP() {
+        document.getElementById("rsvpModal").style.display = "flex";
       }
 
-      function closeModal() {
-        modal.style.display = "none";
+      function escapeHtml(text) {
+        if (!text) return "";
+        return text
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      function openMenu() {
+        const modal = document.getElementById("menuModal");
+        modal.style.display = "flex";
+
+        const listContainer = document.querySelector(".potluck-list");
+        listContainer.innerHTML =
+          '<li style="justify-content:center;">Loading menu...</li>';
+
+        fetch(SCRIPT_URL)
+          .then((response) => response.json())
+          .then((data) => {
+            listContainer.innerHTML = "";
+
+            // Add Fetched Items
+            data.forEach((item) => {
+              var li = document.createElement("li");
+              li.innerHTML =
+                `<span class="guest-name">${escapeHtml(item.name)}</span>` +
+                `<span class="dish-name">${escapeHtml(item.dish)}</span>`;
+              listContainer.appendChild(li);
+            });
+          })
+          .catch((error) => {
+            console.error("Error:", error);
+            listContainer.innerHTML =
+              '<li style="color:red;">Failed to load menu.</li>';
+          });
+      }
+
+      function closeModal(modalId) {
+        document.getElementById(modalId).style.display = "none";
       }
 
       window.onclick = function (event) {
@@ -333,14 +440,15 @@
         }
       };
 
+      const SCRIPT_URL =
+        "https://script.google.com/macros/s/AKfycbxCTFEZEG7POe93HE0CpJibbR5dEdRajvXEnkNAxJh1DKV8UfnCmCI1YFDylYjlyKSF2Q/exec";
+
       const form = document.getElementById("rsvpForm");
       const submitBtn = document.getElementById("submit-btn");
 
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         const formData = new FormData(form);
-        const SCRIPT_URL =
-          "https://script.google.com/macros/s/AKfycby07ZoVDUxDbU8a8340xOJPTUMJHTPPJsmk65zDDNfW6dGvtrltyxgBjfc7zchtXrvEBQ/exec";
 
         submitBtn.innerHTML = "Sending...";
         submitBtn.disabled = true;
@@ -354,7 +462,7 @@
             if (data.result === "success") {
               alert("Success! Your information has been submitted.");
               form.reset();
-              closeModal();
+              closeModal("rsvpModal");
               submitBtn.innerHTML = "Send RSVP";
             } else {
               // ... handle error ...
